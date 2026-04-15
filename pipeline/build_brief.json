@@ -1,0 +1,133 @@
+{
+  "client": {
+    "business_name": "Procut's Lawn & Landscaping",
+    "niche": "Lawn Care & Landscaping — Rio Grande Valley, Texas",
+    "target_customer": "Homeowners and commercial/government/educational property managers in Mission, McAllen, Edinburg, Harlingen, and Brownsville TX who need a reliable, fully insured landscaping team",
+    "primary_value_prop": "Family-owned since 2008. Grew from 2 people to 15 full-time employees. Fully insured for residential and commercial. Free first-time service for commercial accounts.",
+    "tone": "warm",
+    "cta_goal": "Call (956) 655-9770 or Get a Free Quote",
+    "whatsapp_number": "9566559770"
+  },
+  "brand": {
+    "preset": "A",
+    "primary_color": "#1A3A1A",
+    "secondary_color": "#2D5A2D",
+    "accent_color": "#6B9E2A",
+    "background_color": "#F8FAF5",
+    "text_color": "#0D1F0D",
+    "fonts": {
+      "heading": "Oswald",
+      "body": "Nunito"
+    },
+    "logo_path": "none",
+    "brand_voice": "Speaks like a proud South Texas family — direct, hardworking, warm, never corporate"
+  },
+  "page": {
+    "title": "Procut's Lawn & Landscaping | Rio Grande Valley's Trusted Lawn Care",
+    "meta_description": "Family-owned lawn care and landscaping serving Mission, McAllen, Edinburg, Harlingen & Brownsville TX since 2008. Fully insured. Free first commercial service. Call (956) 655-9770."
+  },
+  "contact": {
+    "phone": "(956) 655-9770",
+    "address": "Mission, TX 78574",
+    "service_areas": ["Mission", "McAllen", "Edinburg", "Harlingen", "Brownsville"],
+    "facebook": "https://www.facebook.com/people/Procuts-Lawn-Landscaping/61555467324993"
+  },
+  "sections": [
+    {
+      "section_name": "Hero",
+      "order": 1,
+      "headline_direction": "Bold outcome statement — pristine lawns + pride of place. South Texas summer energy. Dual CTA: call + quote.",
+      "cta_text": "Get a Free Quote",
+      "cta_url": "#contact",
+      "has_interactive_tool": false,
+      "tool_type": ""
+    },
+    {
+      "section_name": "Services Grid",
+      "order": 2,
+      "headline_direction": "Everything your property needs, done right the first time. List all 6 services with short punchy descriptions.",
+      "cta_text": "Get a Quote",
+      "cta_url": "#contact",
+      "has_interactive_tool": false,
+      "tool_type": ""
+    },
+    {
+      "section_name": "About",
+      "order": 3,
+      "headline_direction": "Origin story — 2 people in 2008, now 15 strong. Family pride. RGV roots. Community trust.",
+      "cta_text": "Meet the Team",
+      "cta_url": "#contact",
+      "has_interactive_tool": false,
+      "tool_type": ""
+    },
+    {
+      "section_name": "Service Areas",
+      "order": 4,
+      "headline_direction": "We cover all of the Rio Grande Valley. List the 5 cities with a warm tagline for each.",
+      "cta_text": "Check Your Area",
+      "cta_url": "#contact",
+      "has_interactive_tool": false,
+      "tool_type": ""
+    },
+    {
+      "section_name": "Why Choose Us",
+      "order": 5,
+      "headline_direction": "3–4 trust pillars: fully insured, family-owned, 15+ years, free commercial first service. Make it feel like a guarantee.",
+      "cta_text": "Get Your Free Quote",
+      "cta_url": "#contact",
+      "has_interactive_tool": false,
+      "tool_type": ""
+    },
+    {
+      "section_name": "Testimonials",
+      "order": 6,
+      "headline_direction": "What RGV homeowners and businesses say about us. Use the 2 provided reviews as anchors.",
+      "cta_text": "",
+      "cta_url": "",
+      "has_interactive_tool": false,
+      "tool_type": ""
+    },
+    {
+      "section_name": "Commercial CTA",
+      "order": 7,
+      "headline_direction": "Speak directly to business owners, schools, and government properties. Highlight: fully insured, free first service, professional crew of 15.",
+      "cta_text": "Claim Your Free First Service",
+      "cta_url": "#contact",
+      "has_interactive_tool": false,
+      "tool_type": ""
+    },
+    {
+      "section_name": "Contact",
+      "order": 8,
+      "headline_direction": "Ready when you are. Simple, low-friction quote form. Phone + WhatsApp prominently displayed.",
+      "cta_text": "Send My Request",
+      "cta_url": "#",
+      "has_interactive_tool": true,
+      "tool_type": "lead_form"
+    }
+  ],
+  "trust_signals": [
+    "Family-owned since May 2008",
+    "15 full-time employees",
+    "Fully insured — residential, commercial, governmental, educational",
+    "Serving all of the Rio Grande Valley",
+    "Free first-time service for commercial accounts"
+  ],
+  "social_proof": [
+    {
+      "quote": "Highly Recommended!!",
+      "attribution": "RGV Customer"
+    },
+    {
+      "quote": "Best Lawn Care Service in Mission TX!",
+      "attribution": "Mission, TX Homeowner"
+    }
+  ],
+  "interactive_tools": [
+    {
+      "tool_type": "lead_form",
+      "section": "Contact",
+      "fields": ["name", "phone", "service_type", "city", "message"]
+    }
+  ]
+}

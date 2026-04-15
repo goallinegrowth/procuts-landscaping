@@ -1,0 +1,32 @@
+{
+  "recommended_style": "Trust & Authority",
+  "palette": {
+    "primary": "#1A3A1A",
+    "secondary": "#2D5A2D",
+    "accent": "#6B9E2A",
+    "background": "#F8FAF5",
+    "text": "#0D1F0D"
+  },
+  "typography": {
+    "heading": "Oswald",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "landing_patterns": [
+    "Trust & Authority",
+    "Credentials above fold",
+    "Before/after visuals",
+    "Service grid with icons",
+    "Social proof with named reviews",
+    "Dual CTA: call + quote form"
+  ],
+  "anti_patterns": [
+    "Generic stock photo lawns",
+    "Corporate navy-only palette",
+    "No service specifics",
+    "AI purple/pink gradients",
+    "Emoji as UI icons"
+  ],
+  "raw_output": "Pattern: Trust & Authority + Minimal. Style: Certificates/badges, expert credentials, before/after comparisons, security badges. Best For: premium services, trade businesses. Adapted for: South Texas landscaping — deep forest green primary, vibrant lime accent, warm earthy background. Typography: Oswald for bold headers (trade/outdoor feel), Inter for clean readable body. CTA: lime-green accent on dark green.",
+  "niche_notes": "South Texas landscaping — Rio Grande Valley. Earthy greens + sun-baked warmth. Bold, rugged, family business energy. Deep forest green primary replaces corporate navy. Lime accent adds energy and outdoor vibrancy."
+}

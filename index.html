@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Procut's Lawn & Landscaping | Rio Grande Valley's Trusted Lawn Care</title>
+  <meta name="description" content="Family-owned lawn care and landscaping serving Mission, McAllen, Edinburg, Harlingen & Brownsville TX since 2008. Fully insured. Free first commercial service. Call (956) 655-9770."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script type="importmap">{"imports":{"react":"https://esm.sh/react@19","react-dom/client":"https://esm.sh/react-dom@19/client","lucide-react":"https://esm.sh/lucide-react"}}</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --primary:#1A3A1A;--secondary:#2D5A2D;--accent:#6B9E2A;
+      --bg:#F8FAF5;--text:#0D1F0D;--text-muted:#4A6741;
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;overflow-x:hidden}
+    h1,h2,h3,h4,h5{font-family:'Oswald',sans-serif;letter-spacing:-0.02em}
+    ::selection{background:var(--accent);color:#fff}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .btn-primary{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.75rem 1.75rem;border-radius:9999px;border:none;
+      background:var(--accent);color:#fff;font-family:'Oswald',sans-serif;
+      font-size:1rem;font-weight:600;letter-spacing:.03em;cursor:pointer;
+      position:relative;overflow:hidden;
+      transition:transform .3s cubic-bezier(.25,.46,.45,.94);
+      text-decoration:none;
+    }
+    .btn-primary:hover{transform:scale(1.03)}
+    .btn-primary:active{transform:scale(.97)}
+    .btn-outline{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.75rem 1.75rem;border-radius:9999px;
+      background:transparent;color:#fff;font-family:'Oswald',sans-serif;
+      font-size:1rem;font-weight:600;letter-spacing:.03em;cursor:pointer;
+      border:2px solid rgba(255,255,255,.4);text-decoration:none;
+      transition:transform .3s cubic-bezier(.25,.46,.45,.94),border-color .2s,background .2s;
+    }
+    .btn-outline:hover{transform:scale(1.03);border-color:rgba(255,255,255,.8);background:rgba(255,255,255,.08)}
+    .btn-outline:active{transform:scale(.97)}
+    .section-fade{opacity:0;transform:translateY(32px)}
+    @media(prefers-reduced-motion:reduce){.section-fade{opacity:1;transform:none}}
+    .card{
+      background:#fff;border-radius:2rem;padding:2rem;
+      box-shadow:0 4px 6px rgba(26,58,26,.06),0 10px 40px rgba(26,58,26,.10);
+      transition:transform .3s cubic-bezier(.25,.46,.45,.94),box-shadow .3s;
+      cursor:default;
+    }
+    .card:hover{transform:translateY(-4px);box-shadow:0 8px 16px rgba(26,58,26,.10),0 24px 64px rgba(26,58,26,.16)}
+    .pill-tag{
+      display:inline-flex;align-items:center;gap:.4rem;
+      padding:.3rem .9rem;border-radius:9999px;
+      background:rgba(107,158,42,.12);color:var(--accent);
+      font-family:'Oswald',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.06em;
+      text-transform:uppercase;
+    }
+    /* mobile nav */
+    #mobile-menu{display:none}
+    #mobile-menu.open{display:flex}
+    /* Scrollbar */
+    ::-webkit-scrollbar{width:6px}
+    ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+  </style>
+</head>
+<body>
+
+<!-- Global noise overlay -->
+<svg style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9000;opacity:.04" aria-hidden="true">
+  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <rect width="100%" height="100%" filter="url(#noise)"/>
+</svg>
+
+<!-- NAVBAR -->
+<nav id="navbar" role="navigation" aria-label="Main navigation" style="position:fixed;top:1rem;left:1rem;right:1rem;z-index:50;transition:background .3s,backdrop-filter .3s,box-shadow .3s,border-radius .3s">
+  <div style="max-width:80rem;margin:0 auto;padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;border-radius:9999px;transition:inherit;background:rgba(26,58,26,.0)" id="nav-inner">
+    <a href="#" style="display:flex;align-items:center;text-decoration:none" aria-label="Procut's Lawn and Landscaping home">
+      <img id="nav-logo" src="brand_assets/procuts_landscaping_logo-removebg-preview (1)-enhanced.png" alt="Procut's Lawn & Landscaping logo" style="height:52px;width:auto;object-fit:contain;mix-blend-mode:multiply;transition:filter .3s"/>
+    </a>
+    <div style="display:flex;align-items:center;gap:2rem" class="hidden md:flex">
+      <a href="#services" style="font-family:'Oswald',sans-serif;font-weight:500;color:var(--text);text-decoration:none;transition:color .2s;font-size:.95rem;letter-spacing:.04em" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">SERVICES</a>
+      <a href="#about" style="font-family:'Oswald',sans-serif;font-weight:500;color:var(--text);text-decoration:none;transition:color .2s;font-size:.95rem;letter-spacing:.04em" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">ABOUT</a>
+      <a href="#areas" style="font-family:'Oswald',sans-serif;font-weight:500;color:var(--text);text-decoration:none;transition:color .2s;font-size:.95rem;letter-spacing:.04em" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">AREAS</a>
+      <a href="#contact" style="font-family:'Oswald',sans-serif;font-weight:500;color:var(--text);text-decoration:none;transition:color .2s;font-size:.95rem;letter-spacing:.04em" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">CONTACT</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem">
+      <a href="tel:9566559770" class="btn-primary" style="padding:.55rem 1.25rem;font-size:.85rem;display:none" id="nav-cta">GET A QUOTE</a>
+      <button id="hamburger" aria-label="Open menu" aria-expanded="false" style="display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:.4rem" class="md:hidden">
+        <span style="width:24px;height:2px;background:var(--primary);border-radius:2px;transition:transform .3s,opacity .3s;display:block" id="hb1"></span>
+        <span style="width:24px;height:2px;background:var(--primary);border-radius:2px;transition:opacity .3s;display:block" id="hb2"></span>
+        <span style="width:24px;height:2px;background:var(--primary);border-radius:2px;transition:transform .3s,opacity .3s;display:block" id="hb3"></span>
+      </button>
+    </div>
+  </div>
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" style="flex-direction:column;gap:0;background:#fff;border-radius:1.5rem;margin-top:.5rem;overflow:hidden;box-shadow:0 8px 32px rgba(26,58,26,.15)">
+    <a href="#services" style="padding:1rem 1.5rem;font-family:'Oswald',sans-serif;font-weight:500;color:var(--text);text-decoration:none;font-size:1.1rem;letter-spacing:.04em;border-bottom:1px solid rgba(26,58,26,.06)" onclick="closeMobileMenu()">SERVICES</a>
+    <a href="#about" style="padding:1rem 1.5rem;font-family:'Oswald',sans-serif;font-weight:500;color:var(--text);text-decoration:none;font-size:1.1rem;letter-spacing:.04em;border-bottom:1px solid rgba(26,58,26,.06)" onclick="closeMobileMenu()">ABOUT</a>
+    <a href="#areas" style="padding:1rem 1.5rem;font-family:'Oswald',sans-serif;font-weight:500;color:var(--text);text-decoration:none;font-size:1.1rem;letter-spacing:.04em;border-bottom:1px solid rgba(26,58,26,.06)" onclick="closeMobileMenu()">AREAS</a>
+    <a href="#contact" style="padding:1rem 1.5rem;font-family:'Oswald',sans-serif;font-weight:500;color:var(--text);text-decoration:none;font-size:1.1rem;letter-spacing:.04em;border-bottom:1px solid rgba(26,58,26,.06)" onclick="closeMobileMenu()">CONTACT</a>
+    <a href="tel:9566559770" style="padding:1rem 1.5rem;font-family:'Oswald',sans-serif;font-weight:700;color:var(--accent);text-decoration:none;font-size:1.1rem;letter-spacing:.04em" onclick="closeMobileMenu()">CALL (956) 655-9770</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="Hero" style="position:relative;height:100dvh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end">
+  <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=80" alt="Lush green lawn professionally maintained in South Texas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0" loading="eager"/>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,25,10,.92) 0%,rgba(10,25,10,.55) 50%,rgba(10,25,10,.2) 100%);z-index:1"></div>
+  <!-- trust bar top -->
+  <div style="position:absolute;top:6rem;left:0;right:0;z-index:2;display:flex;justify-content:center">
+    <div id="hero-trust" style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;padding:0 1rem">
+      <div class="pill-tag" style="background:rgba(107,158,42,.2);color:#A8D060">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        Fully Insured
+      </div>
+      <div class="pill-tag" style="background:rgba(107,158,42,.2);color:#A8D060">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        Family-Owned Since 2008
+      </div>
+      <div class="pill-tag" style="background:rgba(107,158,42,.2);color:#A8D060">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        15 Full-Time Crew
+      </div>
+    </div>
+  </div>
+  <div style="position:relative;z-index:2;padding:3rem 2rem 4rem;max-width:80rem;margin:0 auto;width:100%">
+    <div id="hero-content" style="max-width:640px">
+      <p style="font-family:'Nunito',sans-serif;color:#A8D060;font-size:.9rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.75rem" id="h-eyebrow">Rio Grande Valley · Mission, TX</p>
+      <h1 style="font-family:'Oswald',sans-serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:700;color:#fff;line-height:1;letter-spacing:-.02em;margin-bottom:.5rem" id="h-line1">Your Lawn.<br>Our Pride.</h1>
+      <p style="font-family:'Nunito',sans-serif;font-style:italic;font-size:clamp(1.1rem,2.5vw,1.4rem);color:#6B9E2A;font-weight:600;margin-bottom:1.5rem" id="h-since">Since 2008.</p>
+      <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.8);font-size:1.05rem;line-height:1.7;max-width:500px;margin-bottom:2rem" id="h-sub">Procut's keeps the Rio Grande Valley green — from Mission to Brownsville, fully insured, fully committed.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap" id="h-ctas">
+        <a href="#contact" class="btn-primary" style="font-size:1rem">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          GET A FREE QUOTE
+        </a>
+        <a href="tel:9566559770" class="btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (956) 655-9770
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- scroll indicator -->
+  <div style="position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.4rem">
+    <div style="width:1px;height:40px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,.5));animation:scrollPulse 2s ease-in-out infinite" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- INTERACTIVE FEATURE CARDS (Landscaping niche: crew counter / response timer / coverage) -->
+<section aria-label="Key features" style="background:var(--primary);padding:4rem 1.5rem">
+  <div style="max-width:80rem;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem">
+
+      <!-- Card 1: Crew Counter -->
+      <div class="section-fade" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:2rem;padding:2rem;position:relative;overflow:hidden">
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem">
+          <div style="width:44px;height:44px;border-radius:9999px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <span style="font-family:'Oswald',sans-serif;color:#fff;font-size:1.1rem;font-weight:600;letter-spacing:.04em">CREW DEPLOYED TODAY</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:.75rem;margin-bottom:.75rem">
+          <span id="crew-count" style="font-family:'Oswald',sans-serif;font-size:3.5rem;font-weight:700;color:var(--accent);line-height:1">15</span>
+          <span style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.6);font-size:.95rem">professionals on the road</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:.5rem">
+          <div style="width:10px;height:10px;border-radius:9999px;background:#4ADE80;animation:pulse 1.8s ease-in-out infinite;flex-shrink:0" aria-hidden="true"></div>
+          <span style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.5);font-size:.85rem">Serving the RGV now</span>
+        </div>
+      </div>
+
+      <!-- Card 2: Response Timer -->
+      <div class="section-fade" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:2rem;padding:2rem">
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem">
+          <div style="width:44px;height:44px;border-radius:9999px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <span style="font-family:'Oswald',sans-serif;color:#fff;font-size:1.1rem;font-weight:600;letter-spacing:.04em">ESTIMATE TURNAROUND</span>
+        </div>
+        <div style="margin-bottom:1rem">
+          <div style="display:flex;justify-content:space-between;margin-bottom:.5rem">
+            <span style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.6);font-size:.85rem">Response time</span>
+            <span style="font-family:'Oswald',sans-serif;color:var(--accent);font-size:.9rem;font-weight:600" id="response-label">Under 24 hrs</span>
+          </div>
+          <div style="height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden">
+            <div id="response-bar" style="height:100%;background:linear-gradient(to right,#4ADE80,var(--accent));border-radius:3px;width:0%;transition:width .8s ease"></div>
+          </div>
+        </div>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.5);font-size:.85rem;line-height:1.5">Submit a quote request — we call back fast.</p>
+      </div>
+
+      <!-- Card 3: Coverage -->
+      <div class="section-fade" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:2rem;padding:2rem">
+        <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:1.25rem">
+          <div style="width:44px;height:44px;border-radius:9999px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <span style="font-family:'Oswald',sans-serif;color:#fff;font-size:1.1rem;font-weight:600;letter-spacing:.04em">RGV COVERAGE</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.75rem">
+          <div style="display:flex;align-items:center;gap:.4rem">
+            <div style="width:8px;height:8px;border-radius:9999px;background:var(--accent);flex-shrink:0;animation:pingDot 2s ease-in-out infinite"></div>
+            <span style="font-family:'Nunito',sans-serif;color:#fff;font-size:.9rem">Mission</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.4rem">
+            <div style="width:8px;height:8px;border-radius:9999px;background:var(--accent);flex-shrink:0;animation:pingDot 2s ease-in-out infinite .3s"></div>
+            <span style="font-family:'Nunito',sans-serif;color:#fff;font-size:.9rem">McAllen</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.4rem">
+            <div style="width:8px;height:8px;border-radius:9999px;background:var(--accent);flex-shrink:0;animation:pingDot 2s ease-in-out infinite .6s"></div>
+            <span style="font-family:'Nunito',sans-serif;color:#fff;font-size:.9rem">Edinburg</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.4rem">
+            <div style="width:8px;height:8px;border-radius:9999px;background:var(--accent);flex-shrink:0;animation:pingDot 2s ease-in-out infinite .9s"></div>
+            <span style="font-family:'Nunito',sans-serif;color:#fff;font-size:.9rem">Harlingen</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:.4rem">
+            <div style="width:8px;height:8px;border-radius:9999px;background:var(--accent);flex-shrink:0;animation:pingDot 2s ease-in-out infinite 1.2s"></div>
+            <span style="font-family:'Nunito',sans-serif;color:#fff;font-size:.9rem">Brownsville</span>
+          </div>
+        </div>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.5);font-size:.85rem">Full Rio Grande Valley coverage.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" aria-label="Services" style="padding:6rem 1.5rem;background:var(--bg)">
+  <div style="max-width:80rem;margin:0 auto">
+    <div style="text-align:center;margin-bottom:3.5rem" class="section-fade">
+      <div class="pill-tag" style="margin-bottom:1rem">What We Do</div>
+      <h2 style="font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;color:var(--primary);margin-bottom:1rem">Everything Your Property Needs</h2>
+      <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:1.05rem;line-height:1.7;max-width:560px;margin:0 auto">From a clean weekly cut to a full river rock transformation — we handle it all.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem">
+
+      <div class="card section-fade">
+        <div style="width:52px;height:52px;border-radius:1.2rem;background:rgba(107,158,42,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:600;color:var(--primary);margin-bottom:.6rem">Lawn Care</h3>
+        <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.95rem;line-height:1.7">Weekly, bi-weekly, or one-time cuts. We edge, trim, and blow off every time — zero shortcuts.</p>
+      </div>
+
+      <div class="card section-fade">
+        <div style="width:52px;height:52px;border-radius:1.2rem;background:rgba(107,158,42,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="17" y1="3" x2="17" y2="21"/><path d="M5 3h12M5 12h12M5 21h12"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:600;color:var(--primary);margin-bottom:.6rem">Tree Trimming</h3>
+        <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.95rem;line-height:1.7">Shape overgrown trees, remove dead limbs, and restore curb appeal. Fully insured for any job size.</p>
+      </div>
+
+      <div class="card section-fade">
+        <div style="width:52px;height:52px;border-radius:1.2rem;background:rgba(107,158,42,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12M12 12C12 6.477 6.477 2 1 2"/><path d="M12 12c0-5.523 5.477-10 11-10"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:600;color:var(--primary);margin-bottom:.6rem">Irrigation Systems</h3>
+        <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.95rem;line-height:1.7">We design, install, and service irrigation systems that keep your landscape thriving without wasting water.</p>
+      </div>
+
+      <div class="card section-fade">
+        <div style="width:52px;height:52px;border-radius:1.2rem;background:rgba(107,158,42,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:600;color:var(--primary);margin-bottom:.6rem">Mulch Jobs</h3>
+        <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.95rem;line-height:1.7">Fresh mulch adds color, retains moisture, and keeps weeds down. We spread it clean and even.</p>
+      </div>
+
+      <div class="card section-fade">
+        <div style="width:52px;height:52px;border-radius:1.2rem;background:rgba(107,158,42,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:600;color:var(--primary);margin-bottom:.6rem">Palm Tree Care</h3>
+        <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.95rem;line-height:1.7">South Texas palms need expert hands. We trim, treat, and maintain palms of all sizes.</p>
+      </div>
+
+      <div class="card section-fade">
+        <div style="width:52px;height:52px;border-radius:1.2rem;background:rgba(107,158,42,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:600;color:var(--primary);margin-bottom:.6rem">River Rock Designs</h3>
+        <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.95rem;line-height:1.7">Low-maintenance, high-impact landscaping. We design and install custom river rock layouts that last.</p>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:3rem">
+      <a href="#contact" class="btn-primary">GET A QUOTE ON ANY SERVICE</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-label="About us" style="padding:6rem 1.5rem;background:var(--primary);position:relative;overflow:hidden">
+  <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1400&q=60" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.12;z-index:0" loading="lazy" aria-hidden="true"/>
+  <div style="position:relative;z-index:1;max-width:80rem;margin:0 auto">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center" class="about-grid">
+      <div class="section-fade">
+        <div class="pill-tag" style="background:rgba(107,158,42,.2);color:#A8D060;margin-bottom:1rem">Our Story</div>
+        <h2 style="font-family:'Oswald',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:#fff;margin-bottom:.5rem;line-height:1.1">Started Small.</h2>
+        <h2 style="font-family:'Oswald',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--accent);margin-bottom:1.5rem;line-height:1.1">Built for the Long Haul.</h2>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.8);font-size:1.05rem;line-height:1.75;margin-bottom:1.5rem">In May 2008, Procut's started with two people and a commitment to do the job right. Eighteen years later, we're a team of 15 full-time employees — and the mission is still the same.</p>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.8);font-size:1.05rem;line-height:1.75;margin-bottom:2rem">We treat every property like it's our own. No shortcuts, no excuses, no strangers — just family taking pride in their work.</p>
+        <a href="#contact" class="btn-primary">SEE OUR SERVICES</a>
+      </div>
+      <div class="section-fade" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:2rem;padding:1.75rem;text-align:center">
+          <div style="font-family:'Oswald',sans-serif;font-size:3rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:.4rem" id="count-years">18</div>
+          <div style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.7);font-size:.9rem;line-height:1.4">Years Serving<br>the RGV</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:2rem;padding:1.75rem;text-align:center">
+          <div style="font-family:'Oswald',sans-serif;font-size:3rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:.4rem" id="count-crew">15</div>
+          <div style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.7);font-size:.9rem;line-height:1.4">Full-Time<br>Employees</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:2rem;padding:1.75rem;text-align:center">
+          <div style="font-family:'Oswald',sans-serif;font-size:3rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:.4rem">5</div>
+          <div style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.7);font-size:.9rem;line-height:1.4">RGV Cities<br>Covered</div>
+        </div>
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:2rem;padding:1.75rem;text-align:center">
+          <div style="font-family:'Oswald',sans-serif;font-size:3rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:.4rem">6</div>
+          <div style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.7);font-size:.9rem;line-height:1.4">Services<br>Offered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREAS -->
+<section id="areas" aria-label="Service areas" style="padding:6rem 1.5rem;background:var(--bg)">
+  <div style="max-width:80rem;margin:0 auto">
+    <div style="text-align:center;margin-bottom:3.5rem" class="section-fade">
+      <div class="pill-tag" style="margin-bottom:1rem">Where We Work</div>
+      <h2 style="font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;color:var(--primary);margin-bottom:1rem">We Cover All of the Rio Grande Valley</h2>
+      <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:1.05rem;max-width:480px;margin:0 auto">One call handles the whole region.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem" class="section-fade">
+      <div style="background:var(--primary);border-radius:2rem;padding:2rem 1.5rem;text-align:center;position:relative;overflow:hidden;cursor:default;transition:transform .3s;box-shadow:0 4px 20px rgba(26,58,26,.2)" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+        <div style="width:40px;height:40px;border-radius:9999px;background:var(--accent);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;color:#fff;font-size:1.3rem;font-weight:700;margin-bottom:.5rem">Mission</h3>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.6);font-size:.85rem">Home base. Where it all started.</p>
+      </div>
+      <div style="background:var(--primary);border-radius:2rem;padding:2rem 1.5rem;text-align:center;cursor:default;transition:transform .3s;box-shadow:0 4px 20px rgba(26,58,26,.2)" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+        <div style="width:40px;height:40px;border-radius:9999px;background:var(--accent);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;color:#fff;font-size:1.3rem;font-weight:700;margin-bottom:.5rem">McAllen</h3>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.6);font-size:.85rem">Residential and commercial across the city.</p>
+      </div>
+      <div style="background:var(--primary);border-radius:2rem;padding:2rem 1.5rem;text-align:center;cursor:default;transition:transform .3s;box-shadow:0 4px 20px rgba(26,58,26,.2)" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+        <div style="width:40px;height:40px;border-radius:9999px;background:var(--accent);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;color:#fff;font-size:1.3rem;font-weight:700;margin-bottom:.5rem">Edinburg</h3>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.6);font-size:.85rem">Homes, schools, and everything in between.</p>
+      </div>
+      <div style="background:var(--primary);border-radius:2rem;padding:2rem 1.5rem;text-align:center;cursor:default;transition:transform .3s;box-shadow:0 4px 20px rgba(26,58,26,.2)" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+        <div style="width:40px;height:40px;border-radius:9999px;background:var(--accent);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;color:#fff;font-size:1.3rem;font-weight:700;margin-bottom:.5rem">Harlingen</h3>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.6);font-size:.85rem">Reliable service across the Valley.</p>
+      </div>
+      <div style="background:var(--primary);border-radius:2rem;padding:2rem 1.5rem;text-align:center;cursor:default;transition:transform .3s;box-shadow:0 4px 20px rgba(26,58,26,.2)" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='none'">
+        <div style="width:40px;height:40px;border-radius:9999px;background:var(--accent);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;color:#fff;font-size:1.3rem;font-weight:700;margin-bottom:.5rem">Brownsville</h3>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.6);font-size:.85rem">Full-service coverage to the southernmost tip.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem" class="section-fade">
+      <a href="#contact" class="btn-primary">CHECK IF WE SERVE YOUR AREA</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" aria-label="Why choose us" style="padding:6rem 1.5rem;background:#F0F5EC">
+  <div style="max-width:80rem;margin:0 auto">
+    <div style="text-align:center;margin-bottom:3.5rem" class="section-fade">
+      <div class="pill-tag" style="margin-bottom:1rem">Why Procut's</div>
+      <h2 style="font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;color:var(--primary);margin-bottom:1rem">Why Families and Businesses Choose Procut's</h2>
+      <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:1.05rem;max-width:520px;margin:0 auto">It's not just the work — it's the people behind it.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem">
+      <div class="card section-fade" style="border-top:4px solid var(--accent)">
+        <div style="width:52px;height:52px;border-radius:1.2rem;background:rgba(107,158,42,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;color:var(--primary);margin-bottom:.7rem">Fully Insured</h3>
+        <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.95rem;line-height:1.7">Every job is covered. Residential, commercial, governmental, and educational — no liability, no risk to you.</p>
+      </div>
+      <div class="card section-fade" style="border-top:4px solid var(--accent)">
+        <div style="width:52px;height:52px;border-radius:1.2rem;background:rgba(107,158,42,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;color:var(--primary);margin-bottom:.7rem">Family-Owned Since 2008</h3>
+        <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.95rem;line-height:1.7">We're not a franchise or a faceless company. We're a family from the RGV — and this is personal for us.</p>
+      </div>
+      <div class="card section-fade" style="border-top:4px solid var(--accent)">
+        <div style="width:52px;height:52px;border-radius:1.2rem;background:rgba(107,158,42,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;color:var(--primary);margin-bottom:.7rem">15 Full-Time Professionals</h3>
+        <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.95rem;line-height:1.7">Our crew isn't seasonal temps. Fifteen dedicated employees who show up, work hard, and take pride in every property.</p>
+      </div>
+      <div class="card section-fade" style="border-top:4px solid var(--accent);background:var(--primary)">
+        <div style="width:52px;height:52px;border-radius:1.2rem;background:rgba(107,158,42,.25);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:.7rem">Free First Commercial Service</h3>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.7);font-size:.95rem;line-height:1.7">New commercial client? We'll prove ourselves before you spend a dollar. Your first service is on us.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem" class="section-fade">
+      <a href="#contact" class="btn-primary">GET YOUR FREE QUOTE</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" aria-label="Testimonials" style="padding:6rem 1.5rem;background:var(--primary)">
+  <div style="max-width:80rem;margin:0 auto">
+    <div style="text-align:center;margin-bottom:3.5rem" class="section-fade">
+      <div class="pill-tag" style="background:rgba(107,158,42,.2);color:#A8D060;margin-bottom:1rem">Reviews</div>
+      <h2 style="font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;color:#fff;margin-bottom:1rem">What the Rio Grande Valley Says About Us</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;max-width:800px;margin:0 auto">
+      <div class="section-fade" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:2rem;padding:2rem">
+        <div style="display:flex;gap:.25rem;margin-bottom:1.25rem" aria-label="5 stars">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#6B9E2A" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#6B9E2A" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#6B9E2A" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#6B9E2A" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#6B9E2A" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote style="font-family:'Nunito',sans-serif;color:#fff;font-size:1.15rem;font-weight:600;line-height:1.6;margin-bottom:1.5rem;font-style:italic">"Highly Recommended!!"</blockquote>
+        <div style="display:flex;align-items:center;gap:.75rem">
+          <div style="width:40px;height:40px;border-radius:9999px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;color:#fff;flex-shrink:0">R</div>
+          <div>
+            <div style="font-family:'Oswald',sans-serif;color:#fff;font-size:.95rem;font-weight:600">RGV Customer</div>
+            <div style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.4);font-size:.8rem">Rio Grande Valley, TX</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-fade" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:2rem;padding:2rem">
+        <div style="display:flex;gap:.25rem;margin-bottom:1.25rem" aria-label="5 stars">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#6B9E2A" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#6B9E2A" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#6B9E2A" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#6B9E2A" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#6B9E2A" stroke="none" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <blockquote style="font-family:'Nunito',sans-serif;color:#fff;font-size:1.15rem;font-weight:600;line-height:1.6;margin-bottom:1.5rem;font-style:italic">"Best Lawn Care Service in Mission TX!"</blockquote>
+        <div style="display:flex;align-items:center;gap:.75rem">
+          <div style="width:40px;height:40px;border-radius:9999px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;color:#fff;flex-shrink:0">M</div>
+          <div>
+            <div style="font-family:'Oswald',sans-serif;color:#fff;font-size:.95rem;font-weight:600">Mission, TX Homeowner</div>
+            <div style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.4);font-size:.8rem">Mission, TX</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- CLIENT ACTION: Collect more Google/Facebook reviews to add here -->
+  </div>
+</section>
+
+<!-- COMMERCIAL CTA -->
+<section id="commercial" aria-label="Commercial services" style="padding:6rem 1.5rem;background:var(--bg);position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(107,158,42,.06) 0%,transparent 60%)" aria-hidden="true"></div>
+  <div style="position:relative;z-index:1;max-width:72rem;margin:0 auto">
+    <div style="background:var(--primary);border-radius:3rem;padding:4rem 3rem;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center" class="section-fade commercial-inner">
+      <div>
+        <div class="pill-tag" style="background:rgba(107,158,42,.25);color:#A8D060;margin-bottom:1.25rem">Commercial Properties</div>
+        <h2 style="font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:#fff;margin-bottom:1rem;line-height:1.15">Serving Businesses, Schools<br>& Government Facilities</h2>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.75);font-size:1rem;line-height:1.75;max-width:540px;margin-bottom:.5rem">We're fully insured to work on commercial properties, government facilities, and educational campuses across the Rio Grande Valley.</p>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.75);font-size:1rem;line-height:1.75;max-width:540px">If you manage a property and want to see what a real professional crew looks like — call us. Your first service costs you nothing.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;align-items:center;flex-shrink:0">
+        <a href="#contact" class="btn-primary" style="white-space:nowrap;font-size:.9rem">CLAIM YOUR FREE FIRST SERVICE</a>
+        <a href="tel:9566559770" style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.6);font-size:.85rem;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.6)'">or call (956) 655-9770</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-label="Contact and quote form" style="padding:6rem 1.5rem;background:#F0F5EC">
+  <div style="max-width:80rem;margin:0 auto">
+    <div style="text-align:center;margin-bottom:3.5rem" class="section-fade">
+      <div class="pill-tag" style="margin-bottom:1rem">Get in Touch</div>
+      <h2 style="font-family:'Oswald',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;color:var(--primary);margin-bottom:1rem">Ready to Get Started?</h2>
+      <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:1.05rem;max-width:480px;margin:0 auto">Free estimates, fast response. Fill out the form or give us a call.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;align-items:start" class="section-fade contact-grid">
+      <!-- Left: contact info -->
+      <div>
+        <div style="margin-bottom:2rem">
+          <h3 style="font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:1.25rem;letter-spacing:.06em">REACH US DIRECTLY</h3>
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+            <div style="width:44px;height:44px;border-radius:9999px;background:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em">Phone</div>
+              <a href="tel:9566559770" style="font-family:'Oswald',sans-serif;color:var(--primary);font-size:1.2rem;font-weight:600;text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--primary)'">(956) 655-9770</a>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+            <div style="width:44px;height:44px;border-radius:9999px;background:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em">Location</div>
+              <div style="font-family:'Oswald',sans-serif;color:var(--primary);font-size:1rem;font-weight:600">Mission, TX 78574</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem">
+            <div style="width:44px;height:44px;border-radius:9999px;background:#25D366;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div>
+              <div style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em">WhatsApp</div>
+              <a href="https://wa.me/9566559770" target="_blank" rel="noopener noreferrer" style="font-family:'Oswald',sans-serif;color:#25D366;font-size:1rem;font-weight:600;text-decoration:none">(956) 655-9770</a>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--primary);border-radius:2rem;padding:1.75rem">
+          <div style="display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem">
+            <div style="width:10px;height:10px;border-radius:9999px;background:#4ADE80;animation:pulse 1.8s ease-in-out infinite;flex-shrink:0" aria-hidden="true"></div>
+            <span style="font-family:'Oswald',sans-serif;color:#fff;font-size:.95rem;font-weight:600;letter-spacing:.04em">SERVING THE RGV DAILY</span>
+          </div>
+          <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.65);font-size:.875rem;line-height:1.6">Mission · McAllen · Edinburg · Harlingen · Brownsville</p>
+        </div>
+      </div>
+      <!-- Right: form -->
+      <div>
+        <form id="quote-form" style="background:#fff;border-radius:2rem;padding:2.5rem;box-shadow:0 4px 6px rgba(26,58,26,.06),0 10px 40px rgba(26,58,26,.10)" novalidate>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem" class="form-row">
+            <div>
+              <label for="f-name" style="display:block;font-family:'Nunito',sans-serif;font-size:.875rem;font-weight:700;color:var(--text);margin-bottom:.4rem">Full Name *</label>
+              <input id="f-name" type="text" required placeholder="Your name" style="width:100%;padding:.75rem 1rem;border:1.5px solid #E2EBE0;border-radius:1rem;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--text);background:#FAFEF8;transition:border-color .2s,box-shadow .2s;outline:none" onfocus="this.style.borderColor='var(--accent)';this.style.boxShadow='0 0 0 3px rgba(107,158,42,.15)'" onblur="this.style.borderColor='#E2EBE0';this.style.boxShadow='none'"/>
+            </div>
+            <div>
+              <label for="f-phone" style="display:block;font-family:'Nunito',sans-serif;font-size:.875rem;font-weight:700;color:var(--text);margin-bottom:.4rem">Phone Number *</label>
+              <input id="f-phone" type="tel" required placeholder="(956) 000-0000" style="width:100%;padding:.75rem 1rem;border:1.5px solid #E2EBE0;border-radius:1rem;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--text);background:#FAFEF8;transition:border-color .2s,box-shadow .2s;outline:none" onfocus="this.style.borderColor='var(--accent)';this.style.boxShadow='0 0 0 3px rgba(107,158,42,.15)'" onblur="this.style.borderColor='#E2EBE0';this.style.boxShadow='none'"/>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.25rem" class="form-row">
+            <div>
+              <label for="f-service" style="display:block;font-family:'Nunito',sans-serif;font-size:.875rem;font-weight:700;color:var(--text);margin-bottom:.4rem">Service Needed *</label>
+              <select id="f-service" required style="width:100%;padding:.75rem 1rem;border:1.5px solid #E2EBE0;border-radius:1rem;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--text);background:#FAFEF8;transition:border-color .2s,box-shadow .2s;outline:none;cursor:pointer" onfocus="this.style.borderColor='var(--accent)';this.style.boxShadow='0 0 0 3px rgba(107,158,42,.15)'" onblur="this.style.borderColor='#E2EBE0';this.style.boxShadow='none'">
+                <option value="">Select a service</option>
+                <option>Lawn Care</option>
+                <option>Tree Trimming</option>
+                <option>Irrigation System</option>
+                <option>Mulch Job</option>
+                <option>Palm Tree Care</option>
+                <option>River Rock Design</option>
+                <option>Other / Not Sure</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-city" style="display:block;font-family:'Nunito',sans-serif;font-size:.875rem;font-weight:700;color:var(--text);margin-bottom:.4rem">City *</label>
+              <input id="f-city" type="text" required placeholder="Mission, McAllen..." style="width:100%;padding:.75rem 1rem;border:1.5px solid #E2EBE0;border-radius:1rem;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--text);background:#FAFEF8;transition:border-color .2s,box-shadow .2s;outline:none" onfocus="this.style.borderColor='var(--accent)';this.style.boxShadow='0 0 0 3px rgba(107,158,42,.15)'" onblur="this.style.borderColor='#E2EBE0';this.style.boxShadow='none'"/>
+            </div>
+          </div>
+          <div style="margin-bottom:1.5rem">
+            <label for="f-msg" style="display:block;font-family:'Nunito',sans-serif;font-size:.875rem;font-weight:700;color:var(--text);margin-bottom:.4rem">Message (optional)</label>
+            <textarea id="f-msg" rows="3" placeholder="Tell us about your property or project..." style="width:100%;padding:.75rem 1rem;border:1.5px solid #E2EBE0;border-radius:1rem;font-family:'Nunito',sans-serif;font-size:.95rem;color:var(--text);background:#FAFEF8;transition:border-color .2s,box-shadow .2s;outline:none;resize:vertical" onfocus="this.style.borderColor='var(--accent)';this.style.boxShadow='0 0 0 3px rgba(107,158,42,.15)'" onblur="this.style.borderColor='#E2EBE0';this.style.boxShadow='none'"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;font-size:1.05rem;padding:.9rem 2rem">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            SEND MY REQUEST
+          </button>
+          <p style="font-family:'Nunito',sans-serif;color:var(--text-muted);font-size:.8rem;text-align:center;margin-top:.75rem">Free estimates. We respond within 24 hours.</p>
+          <div id="form-success" style="display:none;text-align:center;padding:1rem;background:rgba(107,158,42,.1);border-radius:1rem;margin-top:1rem">
+            <p style="font-family:'Nunito',sans-serif;color:var(--accent);font-weight:700;font-size:.95rem">Request sent! We'll be in touch within 24 hours.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:var(--primary);border-radius:4rem 4rem 0 0;padding:4rem 2rem 2.5rem;margin-top:-1px">
+  <div style="max-width:80rem;margin:0 auto">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:3rem" class="footer-grid">
+      <div>
+        <div style="font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:#fff;margin-bottom:.75rem;letter-spacing:.02em">PROCUT'S</div>
+        <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.55);font-size:.9rem;line-height:1.7;max-width:300px;margin-bottom:1.25rem">Keeping the Rio Grande Valley Green Since 2008.</p>
+        <a href="https://www.facebook.com/people/Procuts-Lawn-Landscaping/61555467324993" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:9999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);transition:background .2s,border-color .2s;cursor:pointer;text-decoration:none" onmouseover="this.style.background='var(--accent)';this.style.borderColor='var(--accent)'" onmouseout="this.style.background='rgba(255,255,255,.1)';this.style.borderColor='rgba(255,255,255,.15)'" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+      <div>
+        <h4 style="font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.25rem">Services</h4>
+        <div style="display:flex;flex-direction:column;gap:.6rem">
+          <a href="#services" style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.65);font-size:.9rem;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.65)'">Lawn Care</a>
+          <a href="#services" style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.65);font-size:.9rem;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.65)'">Tree Trimming</a>
+          <a href="#services" style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.65);font-size:.9rem;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.65)'">Irrigation Systems</a>
+          <a href="#services" style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.65);font-size:.9rem;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.65)'">Palm Tree Care</a>
+          <a href="#services" style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.65);font-size:.9rem;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.65)'">River Rock Designs</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.25rem">Areas Served</h4>
+        <div style="display:flex;flex-direction:column;gap:.6rem">
+          <a href="#areas" style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.65);font-size:.9rem;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.65)'">Mission, TX</a>
+          <a href="#areas" style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.65);font-size:.9rem;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.65)'">McAllen, TX</a>
+          <a href="#areas" style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.65);font-size:.9rem;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.65)'">Edinburg, TX</a>
+          <a href="#areas" style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.65);font-size:.9rem;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.65)'">Harlingen, TX</a>
+          <a href="#areas" style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.65);font-size:.9rem;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.65)'">Brownsville, TX</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+      <p style="font-family:'Nunito',sans-serif;color:rgba(255,255,255,.4);font-size:.8rem">© 2026 Procut's Lawn & Landscaping. All rights reserved.</p>
+      <div style="display:flex;align-items:center;gap:.6rem">
+        <div style="width:8px;height:8px;border-radius:9999px;background:#4ADE80;animation:pulse 1.8s ease-in-out infinite" aria-hidden="true"></div>
+        <span style="font-family:'Oswald',sans-serif;color:rgba(255,255,255,.4);font-size:.8rem;letter-spacing:.06em">SERVING THE RGV DAILY</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Call FAB -->
+<a href="tel:9566559770" id="call-fab" aria-label="Call Procut's Lawn and Landscaping" style="position:fixed;bottom:5.5rem;right:1.5rem;width:56px;height:56px;border-radius:9999px;background:var(--primary);display:flex;align-items:center;justify-content:center;z-index:9997;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.25,.46,.45,.94);display:none" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.09 6.09l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<style>
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(1.2)}}
+  @keyframes pingDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.4)}}
+  @keyframes scrollPulse{0%,100%{opacity:.2;transform:scaleY(1)}50%{opacity:.6;transform:scaleY(1.2)}}
+  @media(max-width:768px){
+    .about-grid{grid-template-columns:1fr!important}
+    .contact-grid{grid-template-columns:1fr!important}
+    .commercial-inner{grid-template-columns:1fr!important;text-align:center}
+    .footer-grid{grid-template-columns:1fr!important;gap:2rem!important}
+    .form-row{grid-template-columns:1fr!important}
+    #call-fab{display:flex!important}
+  }
+  @media(min-width:769px){
+    .hidden.md\\:flex{display:flex!important}
+    #hamburger{display:none!important}
+    #nav-cta{display:inline-flex!important}
+  }
+</style>
+
+<script>
+// prefers-reduced-motion guard
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Navbar scroll morph
+const navInner = document.getElementById('nav-inner');
+const navLogo = document.getElementById('nav-logo');
+const navLinks = document.querySelectorAll('#navbar a:not([href="#"]):not([href^="tel"])');
+let lastScroll = 0;
+function setNavDark() {
+  navInner.style.background = 'rgba(26,58,26,0)';
+  navInner.style.backdropFilter = '';
+  navInner.style.webkitBackdropFilter = '';
+  navInner.style.boxShadow = '';
+  navInner.style.border = '';
+  if(navLogo){ navLogo.style.mixBlendMode='normal'; navLogo.style.filter='brightness(0) invert(1)'; }
+  navLinks.forEach(l=>{ l.style.color='rgba(255,255,255,.9)'; });
+}
+function setNavLight() {
+  navInner.style.background = 'rgba(248,250,245,0.92)';
+  navInner.style.backdropFilter = 'blur(20px)';
+  navInner.style.webkitBackdropFilter = 'blur(20px)';
+  navInner.style.boxShadow = '0 4px 24px rgba(26,58,26,.12)';
+  navInner.style.borderRadius = '9999px';
+  navInner.style.border = '1px solid rgba(26,58,26,.08)';
+  if(navLogo){ navLogo.style.mixBlendMode='multiply'; navLogo.style.filter='none'; }
+  navLinks.forEach(l=>{ l.style.color='var(--text)'; });
+}
+setNavLight();
+window.addEventListener('scroll', () => { lastScroll = window.scrollY; }, {passive:true});
+
+// Hamburger
+const hb = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const hb1 = document.getElementById('hb1');
+const hb2 = document.getElementById('hb2');
+const hb3 = document.getElementById('hb3');
+let menuOpen = false;
+function closeMobileMenu(){
+  menuOpen = false;
+  mobileMenu.classList.remove('open');
+  hb1.style.transform='';hb2.style.opacity='1';hb3.style.transform='';
+  hb.setAttribute('aria-expanded','false');
+}
+if(hb){hb.addEventListener('click',()=>{
+  menuOpen = !menuOpen;
+  mobileMenu.classList.toggle('open',menuOpen);
+  hb.setAttribute('aria-expanded', String(menuOpen));
+  if(menuOpen){hb1.style.transform='translateY(7px) rotate(45deg)';hb2.style.opacity='0';hb3.style.transform='translateY(-7px) rotate(-45deg)'}
+  else{hb1.style.transform='';hb2.style.opacity='1';hb3.style.transform=''}
+});}
+
+// Response bar animate
+setTimeout(()=>{
+  const bar = document.getElementById('response-bar');
+  if(bar) bar.style.width = '82%';
+}, 800);
+
+// WhatsApp form submission
+document.getElementById('quote-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const service = document.getElementById('f-service').value;
+  const city = document.getElementById('f-city').value.trim();
+  const msg = document.getElementById('f-msg').value.trim();
+  if(!name||!phone||!service||!city) return;
+  const waMsg = [
+    '🔔 *New Quote Request — Procut\'s*',
+    '',
+    `*Name:* ${name}`,
+    `*Phone:* ${phone}`,
+    `*Service:* ${service}`,
+    `*City:* ${city}`,
+    msg ? `*Message:* ${msg}` : null
+  ].filter(Boolean).join('\n');
+  window.open(`https://wa.me/9566559770?text=${encodeURIComponent(waMsg)}`, '_blank', 'noopener,noreferrer');
+  document.getElementById('form-success').style.display = 'block';
+  this.reset();
+});
+
+// GSAP animations
+if(!prefersReduced && typeof gsap !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero entrance
+  const heroTl = gsap.timeline({delay:.2});
+  heroTl
+    .from('#h-eyebrow', {y:30,opacity:0,duration:.7,ease:'power3.out'})
+    .from('#h-line1', {y:50,opacity:0,duration:.8,ease:'power3.out'},'<.1')
+    .from('#h-since', {y:30,opacity:0,duration:.6,ease:'power3.out'},'<.1')
+    .from('#h-sub', {y:25,opacity:0,duration:.6,ease:'power3.out'},'<.15')
+    .from('#h-ctas', {y:20,opacity:0,duration:.6,ease:'power3.out'},'<.1')
+    .from('#hero-trust', {y:-20,opacity:0,duration:.6,ease:'power3.out'},0);
+
+  // Section fades
+  gsap.utils.toArray('.section-fade').forEach(el => {
+    gsap.to(el, {
+      y:0, opacity:1, duration:.7, ease:'power3.out',
+      scrollTrigger:{trigger:el, start:'top 88%', once:true}
+    });
+  });
+}
+
+// Mobile: if no GSAP, just show elements
+if(prefersReduced || typeof gsap === 'undefined') {
+  document.querySelectorAll('.section-fade').forEach(el=>{
+    el.style.opacity='1';el.style.transform='none';
+  });
+}
+</script>
+
+<!-- Chatbot Widget -->
+<script>
+(function () {
+  const PRIMARY = '#1A3A1A';
+  const BG = '#0D1F0D';
+  const TEXT = '#F8FAF5';
+  const ACCENT = '#6B9E2A';
+  const HEADING_FONT = 'Oswald, sans-serif';
+  const BODY_FONT = 'Nunito, sans-serif';
+  const CLIENT_NAME = "Procut's Lawn & Landscaping";
+  const WA_NUMBER = '9566559770';
+
+  const FAQS = [
+    { keywords: ['price', 'cost', 'how much', 'quote', 'estimate'], answer: 'We offer free estimates! Fill out our quote form or call (956) 655-9770 and we\'ll get back to you within 24 hours.' },
+    { keywords: ['services', 'what do you do', 'offer'], answer: 'We offer lawn care, tree trimming, irrigation systems, mulch jobs, palm tree care, and river rock designs — all across the Rio Grande Valley!' },
+    { keywords: ['area', 'location', 'where', 'serve', 'city'], answer: 'We cover all of the Rio Grande Valley — Mission, McAllen, Edinburg, Harlingen, Brownsville, and surrounding areas.' },
+    { keywords: ['commercial', 'business', 'school', 'government', 'free first'], answer: 'Yes! We offer a free first-time service for commercial accounts — offices, schools, and government facilities. Call (956) 655-9770.' },
+    { keywords: ['insured', 'licensed', 'certified'], answer: 'We\'re fully insured for all project types — residential, commercial, governmental, and educational.' },
+    { keywords: ['hours', 'open', 'available', 'schedule'], answer: 'Call (956) 655-9770 or use our quote form and we\'ll schedule a time that works for you.' },
+    { keywords: ['about', 'history', 'how long', 'years', 'family'], answer: 'Procut\'s has been family-owned since May 2008. We started with 2 people and have grown to a team of 15 serving all of the RGV.' },
+    { keywords: ['palm', 'tree', 'trimming'], answer: 'Yes — we handle palm tree care and full tree trimming. Ask us for a free estimate at (956) 655-9770.' },
+    { keywords: ['irrigation', 'sprinkler', 'water'], answer: 'We install and service irrigation systems for residential and commercial properties. Request a free quote!' },
+    { keywords: ['river rock', 'rock', 'design'], answer: 'We design and install river rock landscapes — a beautiful, low-maintenance option for South Texas. Tell us your vision!' },
+  ];
+  const FALLBACK = 'Great question! For the best answer, reach out to our team directly. We\'d love to help.';
+  let fallbackCount = 0, panelOpen = false;
+  let launcher, panel, messagesEl, inputEl;
+
+  function matchFaq(text) {
+    const lower = text.toLowerCase();
+    for (const faq of FAQS) { if (faq.keywords.some(k => lower.includes(k))) return faq.answer; }
+    return null;
+  }
+  function addMsg(text, isUser) {
+    const b = document.createElement('div');
+    b.style.cssText = `max-width:80%;padding:.6rem 1rem;border-radius:1.2rem;font-family:${BODY_FONT};font-size:.875rem;line-height:1.5;word-break:break-word;${isUser?`background:${ACCENT};color:#fff;align-self:flex-end;border-bottom-right-radius:.3rem;`:`background:rgba(255,255,255,.1);color:${TEXT};align-self:flex-start;border-bottom-left-radius:.3rem;`}`;
+    b.textContent = text;
+    messagesEl.appendChild(b);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+  function addWaBtn() {
+    const a = document.createElement('a');
+    a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Hi, I have a question about your lawn care services.')}`;
+    a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = 'Connect on WhatsApp';
+    a.style.cssText = `display:inline-flex;align-items:center;padding:.5rem 1rem;border-radius:9999px;background:#25D366;color:#fff;font-family:${BODY_FONT};font-size:.8rem;font-weight:700;text-decoration:none;cursor:pointer;align-self:flex-start;margin-top:.25rem;transition:transform .2s;`;
+    a.addEventListener('mouseenter',()=>{a.style.transform='scale(1.04)';});
+    a.addEventListener('mouseleave',()=>{a.style.transform='scale(1)';});
+    messagesEl.appendChild(a);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+  function handleSend() {
+    const text = inputEl.value.trim();
+    if (!text) return;
+    inputEl.value = '';
+    addMsg(text, true);
+    setTimeout(() => {
+      const ans = matchFaq(text);
+      if (ans) { fallbackCount = 0; addMsg(ans, false); }
+      else { fallbackCount++; addMsg(FALLBACK, false); if (fallbackCount >= 2) { addWaBtn(); fallbackCount = 0; } }
+    }, 400);
+  }
+  function openPanel() {
+    panelOpen = true; panel.style.display = 'flex';
+    const pr = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!pr) {
+      panel.style.transform = 'translateY(20px) scale(0.97)'; panel.style.opacity = '0';
+      requestAnimationFrame(() => {
+        panel.style.transition = 'transform 280ms cubic-bezier(0.34,1.56,0.64,1),opacity 280ms ease';
+        panel.style.transform = 'translateY(0) scale(1)'; panel.style.opacity = '1';
+      });
+    } else { panel.style.opacity = '1'; panel.style.transform = 'none'; }
+    launcher.setAttribute('aria-expanded', 'true');
+    if (!messagesEl.children.length) setTimeout(() => addMsg('Hi! I\'m the Procut\'s assistant. How can we help with your lawn or landscaping today?', false), 400);
+    inputEl.focus();
+  }
+  function closePanel() {
+    panelOpen = false;
+    const pr = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!pr) {
+      panel.style.transition = 'transform 200ms ease,opacity 200ms ease';
+      panel.style.transform = 'translateY(20px) scale(0.97)'; panel.style.opacity = '0';
+      setTimeout(() => { panel.style.display = 'none'; }, 200);
+    } else { panel.style.display = 'none'; }
+    launcher.setAttribute('aria-expanded', 'false'); launcher.focus();
+  }
+  function build() {
+    const isMobile = () => window.innerWidth < 640;
+    launcher = document.createElement('button');
+    launcher.setAttribute('aria-label', 'Open chat'); launcher.setAttribute('aria-expanded', 'false');
+    launcher.style.cssText = `position:fixed;bottom:1.5rem;right:1.5rem;width:60px;height:60px;border-radius:9999px;border:none;background:${PRIMARY};cursor:pointer;z-index:9998;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3),0 2px 4px rgba(0,0,0,.2);transition:transform .25s cubic-bezier(.25,.46,.45,.94);`;
+    launcher.innerHTML = `<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
+    launcher.addEventListener('mouseenter',()=>{launcher.style.transform='scale(1.08)';});
+    launcher.addEventListener('mouseleave',()=>{launcher.style.transform='scale(1)';});
+    launcher.addEventListener('click',()=>{ panelOpen ? closePanel() : openPanel(); });
+
+    panel = document.createElement('div');
+    panel.setAttribute('role','dialog'); panel.setAttribute('aria-label','Chat with us');
+    panel.style.cssText = `position:fixed;bottom:5rem;right:1.5rem;width:min(360px,calc(100vw - 2rem));max-height:min(520px,calc(100dvh - 6rem));background:${BG};border:1px solid rgba(255,255,255,.1);border-radius:1.5rem;box-shadow:0 24px 48px rgba(0,0,0,.4),0 8px 16px rgba(0,0,0,.2);display:none;flex-direction:column;overflow:hidden;z-index:9999;`;
+
+    const hdr = document.createElement('div');
+    hdr.style.cssText = `background:${PRIMARY};padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;`;
+    const hl = document.createElement('div'); hl.style.cssText = 'display:flex;align-items:center;gap:.75rem;';
+    const av = document.createElement('div'); av.style.cssText = `width:38px;height:38px;border-radius:9999px;background:${ACCENT};display:flex;align-items:center;justify-content:center;font-family:${HEADING_FONT};font-weight:700;font-size:1.1rem;color:#fff;flex-shrink:0;`; av.textContent = 'P';
+    const nm = document.createElement('span'); nm.style.cssText = `color:#fff;font-family:${HEADING_FONT};font-size:1rem;font-weight:600;`; nm.textContent = CLIENT_NAME;
+    hl.appendChild(av); hl.appendChild(nm);
+    const cb = document.createElement('button'); cb.setAttribute('aria-label','Close chat'); cb.style.cssText = `background:none;border:none;cursor:pointer;color:rgba(255,255,255,.7);font-size:1.4rem;line-height:1;padding:.2rem;transition:color .2s;border-radius:4px;`; cb.textContent = '×';
+    cb.addEventListener('click', closePanel); cb.addEventListener('mouseenter',()=>{cb.style.color='#fff';}); cb.addEventListener('mouseleave',()=>{cb.style.color='rgba(255,255,255,.7)';});
+    hdr.appendChild(hl); hdr.appendChild(cb);
+
+    messagesEl = document.createElement('div');
+    messagesEl.style.cssText = `flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.75rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent;`;
+
+    const ia = document.createElement('div');
+    ia.style.cssText = `padding:.75rem 1rem;border-top:1px solid rgba(255,255,255,.08);display:flex;gap:.5rem;align-items:center;flex-shrink:0;background:${BG};`;
+    inputEl = document.createElement('input'); inputEl.type='text'; inputEl.placeholder='Type a message...'; inputEl.setAttribute('aria-label','Chat message input');
+    inputEl.style.cssText = `flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:9999px;padding:.5rem 1rem;color:${TEXT};font-family:${BODY_FONT};font-size:.875rem;outline:none;transition:border-color .2s;`;
+    inputEl.addEventListener('focus',()=>{inputEl.style.borderColor=ACCENT;});
+    inputEl.addEventListener('blur',()=>{inputEl.style.borderColor='rgba(255,255,255,.12)';});
+    inputEl.addEventListener('keydown',e=>{if(e.key==='Enter')handleSend();});
+    const sb = document.createElement('button'); sb.setAttribute('aria-label','Send message');
+    sb.style.cssText = `width:40px;height:40px;border-radius:9999px;border:none;background:${ACCENT};cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:transform .2s;`;
+    sb.innerHTML = `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
+    sb.addEventListener('click', handleSend); sb.addEventListener('mouseenter',()=>{sb.style.transform='scale(1.08)';}); sb.addEventListener('mouseleave',()=>{sb.style.transform='scale(1)';});
+    ia.appendChild(inputEl); ia.appendChild(sb);
+    panel.appendChild(hdr); panel.appendChild(messagesEl); panel.appendChild(ia);
+    document.body.appendChild(launcher); document.body.appendChild(panel);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panelOpen)closePanel();});
+
+    // Mobile: adjust chatbot bottom so call FAB doesn't overlap
+    function updateLayout() {
+      if(isMobile()){
+        launcher.style.bottom='6.5rem';
+      } else {
+        launcher.style.bottom='1.5rem';
+      }
+    }
+    window.addEventListener('resize', updateLayout);
+    updateLayout();
+  }
+  document.readyState==='loading' ? document.addEventListener('DOMContentLoaded',build) : build();
+})();
+</script>
+
+</body>
+</html>
