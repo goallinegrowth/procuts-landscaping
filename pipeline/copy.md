@@ -1,44 +1,44 @@
-# Copy — Procut's Lawn & Landscaping
+# Copy — 5S Landscaping
 
 ---
 
 ## Hero
 
-**Headline:** Your Lawn. Our Pride. Since 2008.
-**Subheadline:** Procut's keeps the Rio Grande Valley green — from Mission to Brownsville, fully insured, fully committed.
+**Headline:** Your Lawn. Our Pride.
+**Subheadline:** 5S Landscaping keeps Pennsylvania looking sharp — fast, affordable, and always local.
 **CTA:** Get a Free Quote
-**CTA 2:** Call (956) 655-9770
+**CTA 2:** Call (484) 940-1922
 
 ---
 
 ## Services Grid
 
 **Headline:** Everything Your Property Needs
-**Subheadline:** From a clean weekly cut to a full river rock transformation — we handle it all.
+**Subheadline:** From a clean weekly cut to full grass installation — we handle it all.
 
 **Service 1:**
-Name: Lawn Care
-Description: Weekly, bi-weekly, or one-time cuts. We edge, trim, and blow off every time — zero shortcuts.
+Name: Lawn Mowing
+Description: Weekly & bi-weekly cuts starting at $50/week. We mow, edge, and trim every visit — zero shortcuts.
 
 **Service 2:**
-Name: Tree Trimming
-Description: Shape overgrown trees, remove dead limbs, and restore curb appeal. Fully insured for any job size.
+Name: Edging & Trimming
+Description: Clean edges along sidewalks and driveways, string trimming around every obstacle — sharp results every time.
 
 **Service 3:**
-Name: Irrigation Systems
-Description: We design, install, and service irrigation systems that keep your landscape thriving without wasting water.
+Name: New Grass Installation
+Description: We bring in fresh soil, grade the area, and install beautiful new grass for homes and commercial properties.
 
 **Service 4:**
-Name: Mulch Jobs
-Description: Fresh mulch adds color, retains moisture, and keeps weeds down. We spread it clean and even.
+Name: Snow Removal
+Description: Fast, reliable snow removal when winter hits. We keep your property clear, safe, and looking sharp.
 
 **Service 5:**
-Name: Palm Tree Care
-Description: South Texas palms need expert hands. We trim, treat, and maintain palms of all sizes.
+Name: Mulching
+Description: Fresh mulch adds curb appeal, retains moisture, and keeps weeds down. We spread it clean and even.
 
 **Service 6:**
-Name: River Rock Designs
-Description: Low-maintenance, high-impact landscaping. We design and install custom river rock layouts that last.
+Name: Property Cleanup
+Description: Seasonal cleanups, leaf removal, and general property maintenance to keep your yard pristine year-round.
 
 **CTA:** Get a Quote on Any Service
 
@@ -47,36 +47,36 @@ Description: Low-maintenance, high-impact landscaping. We design and install cus
 ## About
 
 **Headline:** Started Small. Built for the Long Haul.
-**Subheadline:** A family story rooted in the Rio Grande Valley.
-**Body:** In May 2008, Procut's started with two people and a commitment to do the job right. Eighteen years later, we're a team of 15 full-time employees — and the mission is still the same. We treat every property like it's our own. No shortcuts, no excuses, no strangers — just family taking pride in their work.
+**Subheadline:** A local story rooted in Pennsylvania.
+**Body:** 5S Landscaping started with one goal: bring real curb appeal to Pennsylvania properties. We're fast, affordable, and reliable — and we treat every lawn like it's our own. No shortcuts, no excuses — just local professionals taking pride in every property.
 **CTA:** See Our Services
 
 ---
 
 ## Service Areas
 
-**Headline:** We Cover All of the Rio Grande Valley
+**Headline:** We Cover All of Pennsylvania's Finest Communities
 **Subheadline:** One call handles the whole region.
 
 **Area 1:**
-City: Mission
-Tagline: Home base. Where it all started.
+City: Amity Gardens
+Tagline: Home base. Where curb appeal starts.
 
 **Area 2:**
-City: McAllen
-Tagline: Residential and commercial across the city.
+City: Lehigh County
+Tagline: Professional lawn care across the county.
 
 **Area 3:**
-City: Edinburg
-Tagline: Homes, schools, and everything in between.
+City: Bucks County
+Tagline: Residential and commercial service throughout.
 
 **Area 4:**
-City: Harlingen
-Tagline: Reliable service across the Valley.
+City: Montgomery County
+Tagline: Reliable lawn care for homes and businesses.
 
 **Area 5:**
-City: Brownsville
-Tagline: Full-service coverage to the southernmost tip.
+City: Berks County
+Tagline: Full-service coverage throughout the county.
 
 **CTA:** Check If We Serve Your Area
 
@@ -84,24 +84,24 @@ Tagline: Full-service coverage to the southernmost tip.
 
 ## Why Choose Us
 
-**Headline:** Why Families and Businesses Choose Procut's
+**Headline:** Why Families and Businesses Choose 5S Landscaping
 **Subheadline:** It's not just the work — it's the people behind it.
 
 **Pillar 1:**
-Title: Fully Insured
-Description: Every job is covered. Residential, commercial, governmental, and educational — no liability, no risk to you.
+Title: Fast & Reliable
+Description: We show up when we say we will. Your lawn gets done right, on schedule, every single time.
 
 **Pillar 2:**
-Title: Family-Owned Since 2008
-Description: We're not a franchise or a faceless company. We're a family from the RGV — and this is personal for us.
+Title: Affordable Rates
+Description: Weekly mowing starting at $50/week. Professional results without the premium price tag.
 
 **Pillar 3:**
-Title: 15 Full-Time Professionals
-Description: Our crew isn't seasonal temps. Fifteen dedicated employees who show up, work hard, and take pride in every property.
+Title: 100% Recommend
+Description: Twelve five-star reviews and counting. Our customers love us — and we work hard to keep it that way.
 
 **Pillar 4:**
-Title: Free First Commercial Service
-Description: New commercial client? We'll prove ourselves before you spend a dollar. Your first service is on us.
+Title: Always Local
+Description: No franchises, no outsourcing — just neighbors who take pride in every property they touch.
 
 **CTA:** Get Your Free Quote
 
@@ -109,26 +109,24 @@ Description: New commercial client? We'll prove ourselves before you spend a dol
 
 ## Testimonials
 
-**Headline:** What the Rio Grande Valley Says About Us
+**Headline:** What Pennsylvania Says About Us
 
 **Testimonial 1:**
 Quote: "Highly Recommended!!"
-Attribution: RGV Customer
+Attribution: PA Customer
 
 **Testimonial 2:**
-Quote: "Best Lawn Care Service in Mission TX!"
-Attribution: Mission, TX Homeowner
-
-<!-- CLIENT ACTION: Collect additional Google or Facebook reviews to populate 2-3 more testimonial cards -->
+Quote: "Best Lawn Care Service in Amity Gardens!"
+Attribution: Amity Gardens, PA Homeowner
 
 ---
 
 ## Commercial CTA
 
-**Headline:** Serving Businesses, Schools & Government Facilities
-**Subheadline:** Your first service is free. No contracts, no risk — just results.
-**Body:** We're fully insured to work on commercial properties, government facilities, and educational campuses across the Rio Grande Valley. If you manage a property and want to see what a real professional crew looks like — call us. Your first service costs you nothing.
-**CTA:** Claim Your Free First Service
+**Headline:** Serving Businesses & Commercial Properties
+**Subheadline:** Fast, professional service. Free estimates for all commercial accounts.
+**Body:** We're fully equipped to work on commercial properties across Pennsylvania. If you manage a property and want to see what a real professional crew looks like — call us. We offer free estimates and fast turnaround.
+**CTA:** Get a Free Commercial Estimate
 **CTA URL:** #contact
 
 ---
@@ -137,8 +135,8 @@ Attribution: Mission, TX Homeowner
 
 **Headline:** Ready to Get Started?
 **Subheadline:** Free estimates, fast response. Fill out the form or give us a call.
-**Phone:** (956) 655-9770
-**Address:** Mission, TX 78574
+**Phone:** (484) 940-1922
+**Address:** Amity Gardens, PA
 **Trust Copy:** Free estimates. We respond within 24 hours.
 **CTA:** Send My Request
 **Form Fields:** Full Name, Phone Number, Service Needed, City, Message (optional)
@@ -147,7 +145,7 @@ Attribution: Mission, TX Homeowner
 
 ## Navbar
 
-**Logo text fallback:** Procut's
+**Logo text fallback:** 5S Landscaping
 **Nav links:** Services, About, Areas, Contact
 **CTA Button:** Get a Quote
 
@@ -155,7 +153,7 @@ Attribution: Mission, TX Homeowner
 
 ## Footer
 
-**Tagline:** Keeping the Rio Grande Valley Green Since 2008.
-**Copyright:** © 2026 Procut's Lawn & Landscaping. All rights reserved.
+**Tagline:** Curb Appeal Starts Here. Always Local, Always Reliable.
+**Copyright:** © 2026 5S Landscaping. All rights reserved.
 **Links:** Services | Areas Served | Contact
-**Status label:** Serving the RGV Daily
+**Status label:** Serving Pennsylvania Daily

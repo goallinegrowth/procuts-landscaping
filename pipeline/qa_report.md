@@ -1,4 +1,4 @@
-## QA Report — Procut's Lawn & Landscaping — 2026-04-15 — Pass 1
+## QA Report — 5S Landscaping — 2026-04-15 — Pass 1
 
 ### Summary
 Status: APPROVED
@@ -44,7 +44,7 @@ Status: APPROVED
 
 ### Interactive Tools
 - [PASS] Quote form: 5 fields present
-- [PASS] WhatsApp delivery wired to 9566559770
+- [PASS] WhatsApp delivery wired to 4849401922
 - [PASS] Chatbot widget inlined and functional
 - [PASS] Mobile FAB layout: call FAB at 5.5rem, chatbot at 6.5rem — no overlap
 

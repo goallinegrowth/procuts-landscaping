@@ -5,20 +5,20 @@
   const ACCENT = '#6B9E2A';
   const HEADING_FONT = 'Oswald, sans-serif';
   const BODY_FONT = 'Nunito, sans-serif';
-  const CLIENT_NAME = "Procut's Lawn & Landscaping";
-  const WA_NUMBER = '9566559770';
+  const CLIENT_NAME = "5S Landscaping";
+  const WA_NUMBER = '4849401922';
 
   const FAQS = [
-    { keywords: ['price', 'cost', 'how much', 'quote', 'estimate'], answer: 'We offer free estimates! Fill out our quote form or call (956) 655-9770 and we\'ll get back to you within 24 hours.' },
-    { keywords: ['services', 'what do you do', 'offer'], answer: 'We offer lawn care, tree trimming, irrigation systems, mulch jobs, palm tree care, and river rock designs — all across the Rio Grande Valley!' },
-    { keywords: ['area', 'location', 'where', 'serve', 'city'], answer: 'We cover all of the Rio Grande Valley — Mission, McAllen, Edinburg, Harlingen, Brownsville, and surrounding areas.' },
-    { keywords: ['commercial', 'business', 'school', 'government', 'free first'], answer: 'Yes! We offer a free first-time service for commercial accounts — offices, schools, and government facilities. Call (956) 655-9770.' },
-    { keywords: ['insured', 'licensed', 'certified'], answer: 'We\'re fully insured for all project types — residential, commercial, governmental, and educational.' },
-    { keywords: ['hours', 'open', 'available', 'schedule'], answer: 'Call (956) 655-9770 or use our quote form and we\'ll schedule a time that works for you.' },
-    { keywords: ['about', 'history', 'how long', 'years', 'family'], answer: 'Procut\'s has been family-owned since May 2008. We started with 2 people and have grown to a team of 15 serving all of the RGV.' },
-    { keywords: ['palm', 'tree', 'trimming'], answer: 'Yes — we handle palm tree care and full tree trimming. Ask us for a free estimate at (956) 655-9770.' },
-    { keywords: ['irrigation', 'sprinkler', 'water'], answer: 'We install and service irrigation systems for residential and commercial properties. Request a free quote!' },
-    { keywords: ['river rock', 'rock', 'design'], answer: 'We design and install river rock landscapes — a beautiful, low-maintenance option for South Texas. Tell us your vision!' },
+    { keywords: ['price', 'cost', 'how much', 'quote', 'estimate', 'mow', 'mowing'], answer: 'Weekly mowing starts at $50/week! We also offer free estimates — fill out our quote form or call (484) 940-1922 and we\'ll get back to you within 24 hours.' },
+    { keywords: ['services', 'what do you do', 'offer'], answer: 'We offer lawn mowing, edging & trimming, new grass installation, snow removal, mulching, and property cleanup — all across Pennsylvania!' },
+    { keywords: ['area', 'location', 'where', 'serve', 'city'], answer: 'We cover Amity Gardens, Lehigh County, Bucks County, Montgomery County, Berks County, and surrounding areas in Pennsylvania.' },
+    { keywords: ['commercial', 'business', 'school', 'government'], answer: 'Yes! We serve commercial properties across Pennsylvania. Call (484) 940-1922 to get started with a free estimate.' },
+    { keywords: ['insured', 'licensed', 'certified'], answer: 'We\'re fully insured for all project types — residential and commercial.' },
+    { keywords: ['hours', 'open', 'available', 'schedule'], answer: 'Call (484) 940-1922 or use our quote form and we\'ll schedule a time that works for you.' },
+    { keywords: ['about', 'history', 'how long', 'years', 'family'], answer: '5S Landscaping is a local Pennsylvania company — fast, affordable, and reliable. 100% of our customers recommend us!' },
+    { keywords: ['snow', 'winter', 'removal'], answer: 'Yes — we offer snow removal to keep your property clear and safe all winter. Call (484) 940-1922 for a free estimate.' },
+    { keywords: ['grass', 'sod', 'installation', 'seed', 'lawn install'], answer: 'We install new grass for homes and businesses — fresh soil, grading, and beautiful new turf. Ask for a free estimate!' },
+    { keywords: ['mulch', 'mulching', 'cleanup', 'leaf'], answer: 'We do mulching and full property cleanups. Fresh mulch adds curb appeal and keeps weeds down. Get a free quote!' },
   ];
   const FALLBACK = 'Great question! For the best answer, reach out to our team directly. We\'d love to help.';
 
@@ -112,7 +112,7 @@
     }
     launcher.setAttribute('aria-expanded', 'true');
     if (messagesEl.children.length === 0) {
-      setTimeout(() => addMsg('Hi! I\'m the Procut\'s assistant. How can we help with your lawn or landscaping today?', false), 400);
+      setTimeout(() => addMsg('Hi! I\'m the 5S Landscaping assistant. How can we help with your lawn or landscaping today?', false), 400);
     }
     inputEl.focus();
   }

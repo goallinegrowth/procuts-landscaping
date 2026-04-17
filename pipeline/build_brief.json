@@ -1,12 +1,12 @@
 {
   "client": {
-    "business_name": "Procut's Lawn & Landscaping",
-    "niche": "Lawn Care & Landscaping — Rio Grande Valley, Texas",
-    "target_customer": "Homeowners and commercial/government/educational property managers in Mission, McAllen, Edinburg, Harlingen, and Brownsville TX who need a reliable, fully insured landscaping team",
-    "primary_value_prop": "Family-owned since 2008. Grew from 2 people to 15 full-time employees. Fully insured for residential and commercial. Free first-time service for commercial accounts.",
+    "business_name": "5S Landscaping",
+    "niche": "Lawn Care & Landscaping — Pennsylvania",
+    "target_customer": "Homeowners and commercial property managers in Amity Gardens, Lehigh County, Bucks County, Montgomery County, and Berks County, PA who need fast, affordable, reliable landscaping",
+    "primary_value_prop": "Fast, affordable, and reliable. 5S Landscaping serves Pennsylvania with local pride. Weekly mowing starting at $50/week. 100% recommend from our customers.",
     "tone": "warm",
-    "cta_goal": "Call (956) 655-9770 or Get a Free Quote",
-    "whatsapp_number": "9566559770"
+    "cta_goal": "Call (484) 940-1922 or Get a Free Quote",
+    "whatsapp_number": "4849401922"
   },
   "brand": {
     "preset": "A",
@@ -20,23 +20,23 @@
       "body": "Nunito"
     },
     "logo_path": "none",
-    "brand_voice": "Speaks like a proud South Texas family — direct, hardworking, warm, never corporate"
+    "brand_voice": "Speaks like a proud local PA crew — direct, hardworking, warm, never corporate"
   },
   "page": {
-    "title": "Procut's Lawn & Landscaping | Rio Grande Valley's Trusted Lawn Care",
-    "meta_description": "Family-owned lawn care and landscaping serving Mission, McAllen, Edinburg, Harlingen & Brownsville TX since 2008. Fully insured. Free first commercial service. Call (956) 655-9770."
+    "title": "5S Landscaping | Pennsylvania's Trusted Lawn Care",
+    "meta_description": "Fast, affordable lawn care serving Amity Gardens, Lehigh County, Bucks County, Montgomery County & Berks County, PA. 100% recommend. Weekly mowing from $50/week. Call (484) 940-1922."
   },
   "contact": {
-    "phone": "(956) 655-9770",
-    "address": "Mission, TX 78574",
-    "service_areas": ["Mission", "McAllen", "Edinburg", "Harlingen", "Brownsville"],
-    "facebook": "https://www.facebook.com/people/Procuts-Lawn-Landscaping/61555467324993"
+    "phone": "(484) 940-1922",
+    "address": "Amity Gardens, PA",
+    "service_areas": ["Amity Gardens", "Lehigh County", "Bucks County", "Montgomery County", "Berks County"],
+    "facebook": "https://www.facebook.com/profile.php?id=5Slandscaping"
   },
   "sections": [
     {
       "section_name": "Hero",
       "order": 1,
-      "headline_direction": "Bold outcome statement — pristine lawns + pride of place. South Texas summer energy. Dual CTA: call + quote.",
+      "headline_direction": "Bold outcome statement — pristine lawns + pride of place. PA energy. Starting at $50/week. Dual CTA: call + quote.",
       "cta_text": "Get a Free Quote",
       "cta_url": "#contact",
       "has_interactive_tool": false,
@@ -54,7 +54,7 @@
     {
       "section_name": "About",
       "order": 3,
-      "headline_direction": "Origin story — 2 people in 2008, now 15 strong. Family pride. RGV roots. Community trust.",
+      "headline_direction": "Local story — fast, affordable, reliable. PA roots. Community trust. 100% recommend.",
       "cta_text": "Meet the Team",
       "cta_url": "#contact",
       "has_interactive_tool": false,
@@ -63,7 +63,7 @@
     {
       "section_name": "Service Areas",
       "order": 4,
-      "headline_direction": "We cover all of the Rio Grande Valley. List the 5 cities with a warm tagline for each.",
+      "headline_direction": "We cover all of PA's finest communities. List the 5 areas with a warm tagline for each.",
       "cta_text": "Check Your Area",
       "cta_url": "#contact",
       "has_interactive_tool": false,
@@ -72,7 +72,7 @@
     {
       "section_name": "Why Choose Us",
       "order": 5,
-      "headline_direction": "3–4 trust pillars: fully insured, family-owned, 15+ years, free commercial first service. Make it feel like a guarantee.",
+      "headline_direction": "3–4 trust pillars: fast & reliable, affordable rates ($50/week), 100% recommend, always local. Make it feel like a guarantee.",
       "cta_text": "Get Your Free Quote",
       "cta_url": "#contact",
       "has_interactive_tool": false,
@@ -81,7 +81,7 @@
     {
       "section_name": "Testimonials",
       "order": 6,
-      "headline_direction": "What RGV homeowners and businesses say about us. Use the 2 provided reviews as anchors.",
+      "headline_direction": "What PA homeowners and businesses say about us. Use the 2 provided reviews as anchors.",
       "cta_text": "",
       "cta_url": "",
       "has_interactive_tool": false,
@@ -107,20 +107,20 @@
     }
   ],
   "trust_signals": [
-    "Family-owned since May 2008",
-    "15 full-time employees",
-    "Fully insured — residential, commercial, governmental, educational",
-    "Serving all of the Rio Grande Valley",
-    "Free first-time service for commercial accounts"
+    "Fast, affordable, and reliable",
+    "100% recommend from 12 reviews",
+    "Serving Amity Gardens, PA and surrounding areas",
+    "Weekly mowing starting at $50/week",
+    "Always local, always reliable"
   ],
   "social_proof": [
     {
       "quote": "Highly Recommended!!",
-      "attribution": "RGV Customer"
+      "attribution": "PA Customer"
     },
     {
-      "quote": "Best Lawn Care Service in Mission TX!",
-      "attribution": "Mission, TX Homeowner"
+      "quote": "Best Lawn Care Service in Amity Gardens!",
+      "attribution": "Amity Gardens, PA Homeowner"
     }
   ],
   "interactive_tools": [

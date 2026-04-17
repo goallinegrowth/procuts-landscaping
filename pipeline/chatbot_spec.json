@@ -6,51 +6,51 @@
     "text_color": "#F8FAF5",
     "heading_font": "Oswald",
     "body_font": "Nunito",
-    "client_name": "Procut's Lawn & Landscaping",
-    "whatsapp_number": "9566559770"
+    "client_name": "5S Landscaping",
+    "whatsapp_number": "4849401922"
   },
-  "greeting": "Hi! I'm the Procut's assistant. How can we help with your lawn or landscaping today?",
+  "greeting": "Hi! I'm the 5S Landscaping assistant. How can we help with your lawn or landscaping today?",
   "whatsapp_prompt": "Want to speak with our team directly?",
   "faqs": [
     {
       "keywords": ["price", "cost", "how much", "quote", "estimate"],
-      "answer": "We offer free estimates! Fill out our quote form or call us at (956) 655-9770 and we'll get back to you within 24 hours."
+      "answer": "We offer free estimates! Fill out our quote form or call us at (484) 940-1922 and we'll get back to you within 24 hours."
     },
     {
       "keywords": ["services", "what do you do", "offer"],
-      "answer": "We offer lawn care, tree trimming, irrigation systems, mulch jobs, palm tree care, and river rock designs. We serve all of the Rio Grande Valley!"
+      "answer": "We offer lawn mowing, edging & trimming, new grass installation, snow removal, mulching, and property cleanup. Serving all of Pennsylvania!"
     },
     {
       "keywords": ["area", "location", "where", "serve", "city"],
-      "answer": "We cover all of the Rio Grande Valley — Mission, McAllen, Edinburg, Harlingen, Brownsville, and surrounding areas."
+      "answer": "We cover Amity Gardens, Lehigh County, Bucks County, Montgomery County, Berks County, and surrounding areas in Pennsylvania."
     },
     {
       "keywords": ["commercial", "business", "school", "government", "free"],
-      "answer": "Yes! We offer a free first-time service for commercial accounts — offices, schools, government facilities. Call (956) 655-9770 to get started."
+      "answer": "Yes! We serve commercial properties across Pennsylvania. Call (484) 940-1922 to get started with a free estimate."
     },
     {
       "keywords": ["insured", "licensed", "certified"],
-      "answer": "Absolutely. Procut's is fully insured for all project types — residential, commercial, governmental, and educational."
+      "answer": "5S Landscaping is fully insured for all project types — residential and commercial."
     },
     {
       "keywords": ["hours", "open", "available", "schedule"],
-      "answer": "Give us a call at (956) 655-9770 or send a message through our quote form and we'll find a time that works for you."
+      "answer": "Give us a call at (484) 940-1922 or send a message through our quote form and we'll find a time that works for you."
     },
     {
       "keywords": ["about", "history", "how long", "years", "family"],
-      "answer": "Procut's has been family-owned since May 2008. We started with just 2 people and have grown to a team of 15 dedicated employees serving all of the RGV."
+      "answer": "5S Landscaping is a local Pennsylvania landscaping company. We're fast, affordable, and reliable — and 100% of our customers recommend us!"
     },
     {
-      "keywords": ["palm", "tree", "trimming"],
-      "answer": "Yes — we handle palm tree care and full tree trimming. Reach out for a free estimate at (956) 655-9770."
+      "keywords": ["snow", "winter", "removal"],
+      "answer": "Yes — we offer snow removal to keep your property clear and safe all winter. Call (484) 940-1922 for a free estimate."
     },
     {
-      "keywords": ["irrigation", "sprinkler", "water"],
-      "answer": "We install and service irrigation systems for both residential and commercial properties. Ask us for a free quote!"
+      "keywords": ["grass", "sod", "installation", "seed"],
+      "answer": "We install new grass for residential and commercial properties — we bring in fresh soil, grade the area, and lay a beautiful new lawn."
     },
     {
-      "keywords": ["river rock", "rock", "design", "landscaping"],
-      "answer": "We design and install beautiful river rock landscapes. It's a great low-maintenance option for South Texas. Let us know your vision!"
+      "keywords": ["mow", "mowing", "cut", "lawn", "price", "cost"],
+      "answer": "Weekly lawn mowing starts at $50/week! Includes mowing, edging along sidewalks & driveways, and string trimming around obstacles."
     },
     {
       "keywords": ["__fallback__"],

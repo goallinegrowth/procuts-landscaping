@@ -1,22 +1,22 @@
 # Client Intake
 
 ## Business Name
-Procut's Lawn & Landscaping
+5S Landscaping
 
 ## Niche / Industry
-Lawn Care & Landscaping — Rio Grande Valley, Texas
+Lawn Care & Landscaping — Pennsylvania
 
 ## Target Customer
-Homeowners and commercial/government/educational property managers in Mission, McAllen, Edinburg, Harlingen, and Brownsville TX needing a reliable, fully insured landscaping team.
+Homeowners and commercial property managers in Amity Gardens, Lehigh County, Bucks County, Montgomery County, and Berks County, PA needing fast, affordable, reliable landscaping.
 
 ## Primary Value Proposition
-Family-owned since 2008. Grew from 2 people to 15 full-time employees. Fully insured. Serves all of the Rio Grande Valley. Free first-time service for commercial accounts.
+Fast, affordable, and reliable. 5S Landscaping serves Pennsylvania with local pride. Weekly mowing starting at $50/week. 100% recommend from 12 customer reviews.
 
 ## Tone
-Professional, warm, proud, community-rooted (South Texas family business).
+Professional, warm, proud, community-rooted (local PA business).
 
 ## Aesthetic Preset
-(Let design system decide — landscaping / outdoor / earthy greens + warm earth tones, South Texas sun energy)
+(Let design system decide — landscaping / outdoor / earthy greens + warm earth tones, PA energy)
 
 ## Sections to Include (in order)
 Hero, Services Grid, About / Our Story, Service Areas, Why Choose Us, Testimonials, Commercial CTA, Contact / Quote Form
@@ -25,24 +25,23 @@ Hero, Services Grid, About / Our Story, Service Areas, Why Choose Us, Testimonia
 Quote request form (name, phone, service type, address/city, message)
 
 ## Primary CTA Goal
-Call (956) 655-9770 or Get a Free Quote
+Call (484) 940-1922 or Get a Free Quote
 
 ## WhatsApp Number
-(956) 655-9770
+(484) 940-1922
 
 ## GitHub Repository
 None
 
 ## Special Requirements
-- Phone: (956) 655-9770
-- Address: Mission, TX 78574
-- Founded: May 1, 2008
-- Team: 15 full-time employees, family-owned
-- Service Area: Mission, McAllen, Edinburg, Harlingen, Brownsville (Rio Grande Valley / RGV)
-- Services: Lawn care (all types), tree trimmings, irrigation systems, mulch jobs, palm tree care, river rock designs
-- Markets: Residential + Commercial / Governmental / Educational — fully insured for all
-- Commercial offer: Free first-time service for commercial accounts
-- Social: Facebook — facebook.com/people/Procuts-Lawn-Landscaping/61555467324993
+- Phone: (484) 940-1922
+- Address: Amity Gardens, PA
+- Service Area: Amity Gardens, Lehigh County, Bucks County, Montgomery County, Berks County (Pennsylvania)
+- Services: Lawn mowing (weekly & bi-weekly), edging & trimming, new grass installation, snow removal, mulching, property cleanup
+- Markets: Residential + Commercial — fully insured for all
+- Weekly mowing starting at $50/week
+- Social: Facebook — 5S Landscaping (facebook.com/5Slandscaping)
 - Logo: brand_assets/ (client will provide — check before design step)
-- Reviews to include: "Highly Recommended!!" · "Best Lawn Care Service in Mission TX!"
-- Vibe: Bold, sun-drenched, hard-working South Texas family team — not corporate, not generic
+- Reviews to include: "Highly Recommended!!" · "Best Lawn Care Service in Amity Gardens!"
+- Customer rating: 100% recommend (12 reviews)
+- Vibe: Fast, affordable, reliable — always local, always reliable. Never corporate, never generic.

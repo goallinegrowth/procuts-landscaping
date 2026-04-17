@@ -13,17 +13,17 @@
         "build": "custom",
         "fields": [
           { "label": "Full Name", "type": "text", "required": true, "placeholder": "Your name" },
-          { "label": "Phone Number", "type": "tel", "required": true, "placeholder": "(956) 000-0000" },
-          { "label": "Service Needed", "type": "select", "required": true, "placeholder": "Select a service", "options": ["Lawn Care", "Tree Trimming", "Irrigation System", "Mulch Job", "Palm Tree Care", "River Rock Design", "Other / Not Sure"] },
-          { "label": "City", "type": "text", "required": true, "placeholder": "Mission, McAllen, Edinburg..." },
+          { "label": "Phone Number", "type": "tel", "required": true, "placeholder": "(484) 000-0000" },
+          { "label": "Service Needed", "type": "select", "required": true, "placeholder": "Select a service", "options": ["Lawn Mowing", "Edging & Trimming", "New Grass Installation", "Snow Removal", "Mulching", "Property Cleanup", "Other / Not Sure"] },
+          { "label": "City", "type": "text", "required": true, "placeholder": "Amity Gardens, Lehigh County..." },
           { "label": "Message (optional)", "type": "textarea", "required": false, "placeholder": "Tell us about your property or project..." }
         ],
         "cta_button_text": "Send My Request",
         "trust_copy": "Free estimates. We respond within 24 hours.",
         "submission_target": "whatsapp",
-        "whatsapp_number": "9566559770"
+        "whatsapp_number": "4849401922"
       },
-      "client_action_required": "WhatsApp delivery is wired to (956) 655-9770 — no setup needed.",
+      "client_action_required": "WhatsApp delivery is wired to (484) 940-1922 — no setup needed.",
       "design_notes": "Place in final Contact section. Two-column layout on desktop: left column has phone + address + social, right column has the form. On mobile, stack vertically. Form background slightly elevated (white card) on the green section background. Accent-colored submit button."
     }
   ]
